@@ -56,17 +56,18 @@ h2 { font: 400 clamp(36px, 4.6vw, 58px)/1.05 var(--disp); margin: 10px 0 14px; }
 .archwrap { position: relative; isolation: isolate; }
 .archwrap .arch { position: relative; z-index: 2; }
 .stage .left, .stage .right { position: relative; z-index: 3; }
-.leaf { position: absolute; z-index: 1; pointer-events: none; height: auto; filter: brightness(.82) saturate(.92) drop-shadow(0 18px 26px rgba(0,0,0,.45)); will-change: transform; }
-.l1 { width: 118%; left: -96%; top: -10%; transform-origin: 92% 96%; animation: swayA 7.5s ease-in-out infinite alternate; }
-.l2 { width: 86%; right: -70%; top: -30%; transform-origin: 6% 72%; animation: swayB 9s ease-in-out infinite alternate; filter: brightness(.62) saturate(.85) drop-shadow(0 18px 26px rgba(0,0,0,.45)); }
-.l3 { width: 66%; right: -56%; bottom: 6%; transform-origin: 8% 96%; animation: swayC 6.5s ease-in-out infinite alternate; filter: brightness(.65) saturate(.85) drop-shadow(0 18px 26px rgba(0,0,0,.45)); }
-.l4 { width: 70%; left: -62%; bottom: 2%; transform-origin: 94% 72%; animation: swayD 8s ease-in-out infinite alternate; filter: brightness(.7) saturate(.85) drop-shadow(0 18px 26px rgba(0,0,0,.45)); }
-@keyframes swayA { from { transform: rotate(-2deg); } to { transform: rotate(3.5deg); } }
-@keyframes swayB { from { transform: rotate(2.5deg); } to { transform: rotate(-3deg); } }
-@keyframes swayC { from { transform: scaleX(-1) rotate(-2deg); } to { transform: scaleX(-1) rotate(3deg); } }
-@keyframes swayD { from { transform: scaleX(-1) rotate(2deg); } to { transform: scaleX(-1) rotate(-3deg); } }
-@media (max-width: 980px) { .archwrap { width: min(300px, 76vw); margin: 0 auto; order: -1; } .archwrap .arch { width: 100%; } .l1 { width: 90%; left: -62%; top: 2%; } .l2 { width: 70%; right: -56%; top: -4%; } .l3, .l4 { width: 52%; } .l3 { right: -40%; } .l4 { left: -44%; } }
-@media (prefers-reduced-motion: reduce) { .leaf { animation: none; } .l3, .l4 { transform: scaleX(-1); } }
+.lf { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; pointer-events: none;
+  transform-origin: var(--ox) 100%; transform: translate(calc(-1 * var(--ox)), -100%) rotate(var(--r)) scaleX(var(--s));
+  animation: lsway var(--d) ease-in-out infinite alternate; will-change: transform; }
+@keyframes lsway { from { transform: translate(calc(-1 * var(--ox)), -100%) rotate(calc(var(--r) - var(--a))) scaleX(var(--s)); }
+  to { transform: translate(calc(-1 * var(--ox)), -100%) rotate(calc(var(--r) + var(--a))) scaleX(var(--s)); } }
+.lf.back { z-index: 1; filter: brightness(.58) saturate(.9) drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+.lf.back.deep { filter: brightness(.4) saturate(.8) blur(.6px); }
+.lf.front { z-index: 3; filter: brightness(.9) saturate(.95) drop-shadow(0 16px 22px rgba(0,0,0,.55)); }
+.archwrap::after { content: ""; position: absolute; z-index: 0; left: -40%; right: -40%; top: -10%; bottom: -10%;
+  background: radial-gradient(ellipse at 50% 55%, rgba(231,162,90,.28), transparent 62%); pointer-events: none; }
+@media (max-width: 980px) { .archwrap { width: min(280px, 70vw); margin: 40px auto 30px; order: -1; } .archwrap .arch { width: 100%; } .lf.back { filter: brightness(.42) saturate(.8); } .lf.back.deep { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lf { animation: none; } }
 /* menu book */
 .menu { padding: 90px 0 70px; }
 .book { display: grid; grid-template-columns: 250px 1fr; gap: 0; background: #fffaf2; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 70px -50px rgba(0,0,0,.6); border: 1px solid #eadcc7; }
@@ -151,11 +152,19 @@ form.card .note { font-size: 13.5px; color: var(--mute); margin: 0; }
   <div class="stage" id="top">
     <div class="left"><p class="line">The scent<br>of <em>calm.</em></p><p class="line">The sound of<br>gentle music.</p></div>
     <div class="archwrap">
-      <img class="leaf l1" src="img/leaf_banana.webp" alt="" aria-hidden="true">
-      <img class="leaf l2" src="img/leaf_palm.webp" alt="" aria-hidden="true">
-      <img class="leaf l3" src="img/leaf_banana.webp" alt="" aria-hidden="true">
-      <img class="leaf l4" src="img/leaf_palm.webp" alt="" aria-hidden="true">
+      <img class="lf back" src="img/lf_palm.webp" alt="" aria-hidden="true" style="--x:50%;--y:16%;--w:88%;--r:-42deg;--s:1;--ox:50%;--a:2.2deg;--d:8.5s">
+      <img class="lf back" src="img/lf_palm.webp" alt="" aria-hidden="true" style="--x:50%;--y:12%;--w:96%;--r:0deg;--s:1;--ox:50%;--a:1.6deg;--d:10s">
+      <img class="lf back" src="img/lf_palm.webp" alt="" aria-hidden="true" style="--x:52%;--y:16%;--w:88%;--r:40deg;--s:-1;--ox:50%;--a:2.2deg;--d:9s">
+      <img class="lf back" src="img/lf_banana_up.webp" alt="" aria-hidden="true" style="--x:14%;--y:44%;--w:66%;--r:-38deg;--s:1;--ox:50%;--a:2.6deg;--d:7.5s">
+      <img class="lf back" src="img/lf_banana_up.webp" alt="" aria-hidden="true" style="--x:86%;--y:46%;--w:62%;--r:36deg;--s:-1;--ox:50%;--a:2.6deg;--d:8s">
+      <img class="lf back deep" src="img/lf_palm.webp" alt="" aria-hidden="true" style="--x:22%;--y:72%;--w:62%;--r:-76deg;--s:1;--ox:50%;--a:2.0deg;--d:9.5s">
+      <img class="lf back deep" src="img/lf_palm.webp" alt="" aria-hidden="true" style="--x:78%;--y:76%;--w:62%;--r:76deg;--s:-1;--ox:50%;--a:2.0deg;--d:8.8s">
+      <img class="lf back deep" src="img/lf_banana_droop.webp" alt="" aria-hidden="true" style="--x:4%;--y:30%;--w:95%;--r:-12deg;--s:1;--ox:96%;--a:1.8deg;--d:11s">
       <div class="arch"><img src="img/massage.jpg" alt="A guest relaxing during a massage in an arched treatment room at Oasis Massage & Spa"></div>
+      <img class="lf front" src="img/lf_monstera.webp" alt="" aria-hidden="true" style="--x:14%;--y:116%;--w:50%;--r:-30deg;--s:1;--ox:50%;--a:1.2deg;--d:9s">
+      <img class="lf front" src="img/lf_fanpalm_top.webp" alt="" aria-hidden="true" style="--x:88%;--y:114%;--w:56%;--r:18deg;--s:-1;--ox:50%;--a:1.0deg;--d:10s">
+      <img class="lf front" src="img/lf_monstera.webp" alt="" aria-hidden="true" style="--x:60%;--y:120%;--w:38%;--r:20deg;--s:-1;--ox:50%;--a:1.0deg;--d:8s">
+      <img class="lf front" src="img/lf_fanpalm_top.webp" alt="" aria-hidden="true" style="--x:36%;--y:116%;--w:40%;--r:-10deg;--s:1;--ox:50%;--a:0.8deg;--d:11s">
     </div>
     <div class="right">
       <p class="line">The touch that <em>restores.</em></p>
