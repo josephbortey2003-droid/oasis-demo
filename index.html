@@ -34,7 +34,7 @@ h2 { font: 400 clamp(36px, 4.6vw, 58px)/1.05 var(--disp); margin: 10px 0 14px; }
 /* hero: the arch window */
 .hero { position: relative; overflow: hidden; color: var(--sand-l); background-color: var(--olive); padding: 26px 0 70px;
   background-image: radial-gradient(ellipse at 50% 70%, rgba(231,162,90,.22), transparent 55%), repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,.025) 0 2px, transparent 2px 8px); }
-.top { display: flex; justify-content: space-between; align-items: center; }
+.top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 4; }
 .mark { text-decoration: none; text-align: center; line-height: 1; }
 .mark b { display: block; font: 400 30px var(--label); letter-spacing: .28em; color: var(--sand); }
 .mark small { display: block; font: 400 9.5px var(--label); letter-spacing: .5em; color: var(--sand-l); margin-top: 4px; }
@@ -52,6 +52,21 @@ h2 { font: 400 clamp(36px, 4.6vw, 58px)/1.05 var(--disp); margin: 10px 0 14px; }
 .score { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; color: #d9d2c4; }
 .score b { font: 700 24px var(--sans); color: var(--sand); }
 
+/* real banana (plantain-family) + palm leaves growing from behind the arch, swaying from their stems */
+.archwrap { position: relative; isolation: isolate; }
+.archwrap .arch { position: relative; z-index: 2; }
+.stage .left, .stage .right { position: relative; z-index: 3; }
+.leaf { position: absolute; z-index: 1; pointer-events: none; height: auto; filter: brightness(.82) saturate(.92) drop-shadow(0 18px 26px rgba(0,0,0,.45)); will-change: transform; }
+.l1 { width: 118%; left: -96%; top: -10%; transform-origin: 92% 96%; animation: swayA 7.5s ease-in-out infinite alternate; }
+.l2 { width: 86%; right: -70%; top: -30%; transform-origin: 6% 72%; animation: swayB 9s ease-in-out infinite alternate; filter: brightness(.62) saturate(.85) drop-shadow(0 18px 26px rgba(0,0,0,.45)); }
+.l3 { width: 66%; right: -56%; bottom: 6%; transform-origin: 8% 96%; animation: swayC 6.5s ease-in-out infinite alternate; filter: brightness(.65) saturate(.85) drop-shadow(0 18px 26px rgba(0,0,0,.45)); }
+.l4 { width: 70%; left: -62%; bottom: 2%; transform-origin: 94% 72%; animation: swayD 8s ease-in-out infinite alternate; filter: brightness(.7) saturate(.85) drop-shadow(0 18px 26px rgba(0,0,0,.45)); }
+@keyframes swayA { from { transform: rotate(-2deg); } to { transform: rotate(3.5deg); } }
+@keyframes swayB { from { transform: rotate(2.5deg); } to { transform: rotate(-3deg); } }
+@keyframes swayC { from { transform: scaleX(-1) rotate(-2deg); } to { transform: scaleX(-1) rotate(3deg); } }
+@keyframes swayD { from { transform: scaleX(-1) rotate(2deg); } to { transform: scaleX(-1) rotate(-3deg); } }
+@media (max-width: 980px) { .archwrap { width: min(300px, 76vw); margin: 0 auto; order: -1; } .archwrap .arch { width: 100%; } .l1 { width: 90%; left: -62%; top: 2%; } .l2 { width: 70%; right: -56%; top: -4%; } .l3, .l4 { width: 52%; } .l3 { right: -40%; } .l4 { left: -44%; } }
+@media (prefers-reduced-motion: reduce) { .leaf { animation: none; } .l3, .l4 { transform: scaleX(-1); } }
 /* menu book */
 .menu { padding: 90px 0 70px; }
 .book { display: grid; grid-template-columns: 250px 1fr; gap: 0; background: #fffaf2; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 70px -50px rgba(0,0,0,.6); border: 1px solid #eadcc7; }
@@ -135,7 +150,13 @@ form.card .note { font-size: 13.5px; color: var(--mute); margin: 0; }
   <div class="top"><a class="mark" href="#top"><b>OASIS</b><small>MASSAGE &amp; SPA</small></a><a class="call" href="tel:+233538133148">053 813 3148</a></div>
   <div class="stage" id="top">
     <div class="left"><p class="line">The scent<br>of <em>calm.</em></p><p class="line">The sound of<br>gentle music.</p></div>
-    <div class="arch"><img src="img/massage.jpg" alt="A guest relaxing during a massage in an arched treatment room at Oasis Massage & Spa"></div>
+    <div class="archwrap">
+      <img class="leaf l1" src="img/leaf_banana.webp" alt="" aria-hidden="true">
+      <img class="leaf l2" src="img/leaf_palm.webp" alt="" aria-hidden="true">
+      <img class="leaf l3" src="img/leaf_banana.webp" alt="" aria-hidden="true">
+      <img class="leaf l4" src="img/leaf_palm.webp" alt="" aria-hidden="true">
+      <div class="arch"><img src="img/massage.jpg" alt="A guest relaxing during a massage in an arched treatment room at Oasis Massage & Spa"></div>
+    </div>
     <div class="right">
       <p class="line">The touch that <em>restores.</em></p>
       <p>Massages, Dermalogica facials, body sculpting, couples spa with a private hot tub, and a lounge with a steam room.</p>
