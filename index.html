@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Oasis Massage &amp; Spa | Massage, Facials &amp; Couples Spa · Labone, Accra</title>
+<meta name="description" content="Oasis Massage & Spa, above Melcom Mini, Labone, Accra. Swedish, deep tissue, hot stone and aromatherapy massage, Dermalogica facials, body sculpting, couples spa with private hot tub, private spa events and gift vouchers. Book on WhatsApp 053 813 3148.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Tenor+Sans&family=Lato:wght@300;400;700&display=swap">
+<style>
+/* Oasis Massage & Spa (Nov 28 2026). See brief.md + menu.md. Visitor's first question: "what do you offer, how much, how do I
+   book?" -> arch-window hero with their own three bio lines around it; then the menu (today only an IG story highlight) as a
+   spa menu book: chapters + priced treatments with "add to booking"; lounge; gift vouchers; reviews; booking card -> WhatsApp.
+   Brand: olive + sand plaster + amber light, OASIS / MASSAGE & SPA wordmark, arched niches. Italiana + Tenor Sans + Lato. */
+:root { --olive: #2f382c; --olive-2: #3c4738; --sand: #d8b998; --sand-l: #efe3d3; --cream: #f7f1e8; --amber: #e7a25a; --ink: #23261f; --mute: #6c6a61;
+  --disp: "Italiana", Georgia, serif; --label: "Tenor Sans", system-ui, sans-serif; --sans: "Lato", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 400 17px/1.65 var(--sans); background-color: var(--cream); overflow-x: clip;
+  /* plaster wall texture */
+  background-image: radial-gradient(ellipse at 20% 30%, rgba(216,185,152,.25), transparent 50%), repeating-radial-gradient(circle at 70% 60%, rgba(120,95,70,.035) 0 3px, transparent 3px 9px); }
+a { color: inherit; }
+.wrap { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.lbl { font: 400 12.5px var(--label); letter-spacing: .32em; text-transform: uppercase; color: var(--sand); }
+h2 { font: 400 clamp(36px, 4.6vw, 58px)/1.05 var(--disp); margin: 10px 0 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 28px; text-decoration: none; cursor: pointer; border: 0; border-radius: 999px;
+  font: 400 14px var(--label); letter-spacing: .2em; text-transform: uppercase; background: var(--sand); color: var(--olive); }
+.btn:hover { background: #e6c9a8; }
+.btn.ghost { background: transparent; color: var(--sand-l); box-shadow: inset 0 0 0 1px rgba(239,227,211,.6); }
+.btn.ghost:hover { background: rgba(239,227,211,.08); }
+.btn.dark { background: var(--olive); color: var(--sand-l); } .btn.dark:hover { background: var(--olive-2); }
+
+/* hero: the arch window */
+.hero { position: relative; overflow: hidden; color: var(--sand-l); background-color: var(--olive); padding: 26px 0 70px;
+  background-image: radial-gradient(ellipse at 50% 70%, rgba(231,162,90,.22), transparent 55%), repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,.025) 0 2px, transparent 2px 8px); }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.mark { text-decoration: none; text-align: center; line-height: 1; }
+.mark b { display: block; font: 400 30px var(--label); letter-spacing: .28em; color: var(--sand); }
+.mark small { display: block; font: 400 9.5px var(--label); letter-spacing: .5em; color: var(--sand-l); margin-top: 4px; }
+.top a.call { font: 400 13px var(--label); letter-spacing: .14em; text-decoration: none; color: var(--sand-l); border-bottom: 1px solid var(--sand); }
+.stage { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 34px; margin-top: 34px; }
+.arch { width: min(380px, 34vw); aspect-ratio: 3 / 4.2; border-radius: 999px 999px 18px 18px; overflow: hidden; position: relative;
+  box-shadow: 0 0 0 10px rgba(216,185,152,.14), 0 40px 80px -30px rgba(0,0,0,.7); }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.line { font: 400 clamp(30px, 3.6vw, 52px)/1.08 var(--disp); margin: 0; }
+.line em { font-style: normal; color: var(--amber); }
+.left { text-align: right; display: grid; gap: 70px; } .right { display: grid; gap: 22px; }
+.right p:not(.line) { margin: 0; font-size: 17px; color: #d9d2c4; max-width: 24em; }
+.right .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.where { font: 400 13px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--sand); }
+.score { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; color: #d9d2c4; }
+.score b { font: 700 24px var(--sans); color: var(--sand); }
+
+/* menu book */
+.menu { padding: 90px 0 70px; }
+.book { display: grid; grid-template-columns: 250px 1fr; gap: 0; background: #fffaf2; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 70px -50px rgba(0,0,0,.6); border: 1px solid #eadcc7; }
+.chap { background: var(--olive); padding: 26px 0; }
+.chap button { display: block; width: 100%; text-align: left; border: 0; background: none; cursor: pointer; color: #cfc6b4; font: 400 15px var(--label); letter-spacing: .08em; padding: 12px 26px; position: relative; }
+.chap button.on { color: var(--olive); background: #fffaf2; }
+.chap button.on::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--amber); }
+.page { padding: 34px clamp(20px, 4vw, 48px) 30px; min-height: 520px; background-image: radial-gradient(circle at 100% 0%, rgba(216,185,152,.22), transparent 40%); }
+.page h3 { font: 400 40px/1.05 var(--disp); margin: 0 0 6px; }
+.page .intro { color: var(--mute); margin: 0 0 18px; max-width: 46em; }
+.item { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 18px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #ecdfcc; }
+.item b { font: 700 17px var(--sans); }
+.item .d { font: 400 13px var(--label); letter-spacing: .1em; color: var(--mute); white-space: nowrap; }
+.item .p { font: 700 19px var(--sans); white-space: nowrap; color: var(--olive); }
+.item .p small { font: 400 12px var(--label); color: var(--mute); }
+.item .note { grid-column: 1 / 2; font-size: 15px; color: var(--mute); margin: 0; }
+.item .add { grid-column: 2 / 4; justify-self: end; border: 1px solid var(--olive); background: none; color: var(--olive); border-radius: 999px; cursor: pointer; font: 400 12px var(--label); letter-spacing: .14em; padding: 7px 14px; text-transform: uppercase; }
+.item .add:hover, .item .add.on { background: var(--olive); color: var(--sand-l); }
+.page .fine { font-size: 13.5px; color: var(--mute); margin-top: 16px; }
+.picked { position: sticky; bottom: 14px; z-index: 5; margin: 18px auto 0; width: fit-content; max-width: calc(100% - 20px); display: none; align-items: center; gap: 14px; background: var(--olive); color: var(--sand-l); padding: 10px 10px 10px 20px; border-radius: 999px; box-shadow: 0 20px 30px -16px rgba(0,0,0,.6); font-size: 15px; }
+.picked.show { display: flex; }
+
+/* lounge */
+.lounge { padding: 30px 0 80px; }
+.lounge .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
+.mosaic { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 220px 220px; gap: 12px; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 16px; }
+.mosaic img:first-child { grid-row: span 2; border-radius: 999px 999px 16px 16px; }
+.lounge ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.lounge li { padding-left: 26px; position: relative; } .lounge li::before { content: ""; position: absolute; left: 0; top: .55em; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); opacity: .7; }
+
+/* gifts */
+.gift { padding: 70px 0; background-color: var(--sand-l); background-image: repeating-linear-gradient(-45deg, rgba(47,56,44,.04) 0 14px, transparent 14px 28px); }
+.gift .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+.voucher { background: var(--olive); color: var(--sand-l); border-radius: 18px; padding: 34px; position: relative; transform: rotate(-2deg); box-shadow: 0 30px 50px -30px rgba(0,0,0,.6); }
+.voucher::after { content: ""; position: absolute; right: 24px; top: 24px; bottom: 24px; border-left: 2px dashed rgba(216,185,152,.5); }
+.voucher b { display: block; font: 400 34px var(--label); letter-spacing: .3em; color: var(--sand); }
+.voucher span { font: 400 26px var(--disp); }
+.voucher p { margin: 10px 0 0; color: #cfc6b4; font-size: 15px; max-width: 22em; }
+
+/* reviews */
+.rev { padding: 80px 0; }
+.rev .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-top: 18px; }
+.q { background: #fffaf2; border: 1px solid #eadcc7; border-radius: 18px; padding: 22px; }
+.q.big { grid-row: span 2; font: 400 clamp(24px, 2.6vw, 34px)/1.3 var(--disp); padding: 34px; display: flex; flex-direction: column; justify-content: center; background: var(--olive); color: var(--sand-l); border: 0; }
+.q small { display: block; margin-top: 12px; font: 400 12px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--sand); }
+
+/* book */
+.bookit { padding: 80px 0 90px; background-color: var(--olive); color: var(--sand-l); background-image: radial-gradient(ellipse at 80% 100%, rgba(231,162,90,.25), transparent 50%); }
+.bookit .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 50px; align-items: start; }
+.bookit p { color: #d9d2c4; }
+.info { display: grid; gap: 10px; margin-top: 18px; font-size: 16.5px; }
+.info a { text-decoration: none; border-bottom: 1px solid var(--sand); justify-self: start; }
+form.card { background: #fffaf2; color: var(--ink); border-radius: 20px; padding: 28px; display: grid; gap: 12px; }
+form.card label { display: grid; gap: 5px; font: 400 12px var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+form.card input, form.card select, form.card textarea { font: 400 16px var(--sans); padding: 11px 12px; border: 1px solid #dccbb2; border-radius: 10px; background: #fff; width: 100%; color: var(--ink); }
+form.card .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+form.card .note { font-size: 13.5px; color: var(--mute); margin: 0; }
+.foot { text-align: center; padding: 28px 20px 40px; font-size: 14px; color: var(--mute); }
+
+@media (max-width: 980px) {
+  .stage { grid-template-columns: 1fr; text-align: center; gap: 22px; } .arch { width: min(300px, 76vw); margin: 0 auto; order: -1; }
+  .left { text-align: center; gap: 4px; } .right { justify-items: center; } .right p { text-align: center; } .right .btns { justify-content: center; }
+  .book { grid-template-columns: 1fr; } .chap { display: flex; overflow-x: auto; padding: 0; scrollbar-width: none; } .chap button { white-space: nowrap; padding: 14px 16px; width: auto; }
+  .chap button.on::before { left: 0; right: 0; top: auto; width: auto; height: 3px; }
+  .lounge .grid, .gift .grid, .bookit .grid, .rev .grid { grid-template-columns: 1fr; } .q.big { grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .item { grid-template-columns: 1fr auto; } .item .d { grid-column: 1; } .item .p { grid-column: 2; grid-row: 1; } .item .add { grid-column: 1 / -1; justify-self: start; }
+  form.card .two { grid-template-columns: 1fr; } .mosaic { grid-template-rows: 170px 170px; }
+  .menu h2, .menu .lbl, .lounge h2, .gift h2, .rev h2, .bookit h2 { text-align: center; } .menu > .wrap > p { text-align: center; }
+  .page h3 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="top"><a class="mark" href="#top"><b>OASIS</b><small>MASSAGE &amp; SPA</small></a><a class="call" href="tel:+233538133148">053 813 3148</a></div>
+  <div class="stage" id="top">
+    <div class="left"><p class="line">The scent<br>of <em>calm.</em></p><p class="line">The sound of<br>gentle music.</p></div>
+    <div class="arch"><img src="img/massage.jpg" alt="A guest relaxing during a massage in an arched treatment room at Oasis Massage & Spa"></div>
+    <div class="right">
+      <p class="line">The touch that <em>restores.</em></p>
+      <p>Massages, Dermalogica facials, body sculpting, couples spa with a private hot tub, and a lounge with a steam room.</p>
+      <div class="where">Labone · above Melcom Mini · 1st floor</div>
+      <div class="btns"><a class="btn" href="#menu">See the menu</a><a class="btn ghost" href="#book">Book now</a></div>
+      <div class="score"><b>4.8</b> ★★★★★ on Google · 73 reviews</div>
+    </div>
+  </div>
+</div></header>
+
+<section class="menu" id="menu"><div class="wrap">
+  <div class="lbl" style="color:#9a7b5a">Our menu</div>
+  <h2>Choose your treatment</h2>
+  <p style="color:var(--mute);margin:0 0 26px">Prices in Ghana cedis. Tap "Add to booking" and we'll fill it in for you.</p>
+  <div class="book">
+    <nav class="chap" id="chap" aria-label="Menu sections"></nav>
+    <div class="page" id="page" aria-live="polite"></div>
+  </div>
+  <div class="picked" id="picked"><span id="pickedTxt"></span><a class="btn" href="#book" style="padding:10px 18px">Book →</a></div>
+</div></section>
+
+<section class="lounge"><div class="wrap grid">
+  <div class="mosaic">
+    <img src="img/loungers.jpg" alt="Loungers in the warm-lit Oasis Lounge" loading="lazy">
+    <img src="img/hottub.jpg" alt="Private hot tub in the couples suite" loading="lazy">
+    <img src="img/steam.jpg" alt="Door to the steam room" loading="lazy">
+  </div>
+  <div>
+    <div class="lbl" style="color:#9a7b5a">Every visit</div>
+    <h2>Unwind in our Oasis Lounge</h2>
+    <p style="color:var(--mute)">Every visit to Oasis is more than a treatment, it's an experience.</p>
+    <ul>
+      <li>A complimentary coffee or herbal tea on our loungers</li>
+      <li>Our steam room to soothe your muscles (bring a swimsuit)</li>
+      <li>Robes and towels provided</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="gift"><div class="wrap grid">
+  <div>
+    <div class="lbl" style="color:#9a7b5a">Christmas is coming</div>
+    <h2>Give the gift of calm</h2>
+    <p style="color:#4e4b43">Oasis gift vouchers can be bought for any treatment or package, with your own personal message. Perfect for Christmas, birthdays, anniversaries, Mother's Day or thanking your team.</p>
+    <a class="btn dark" href="https://wa.me/233538133148?text=Hello%20Oasis!%20I%27d%20like%20to%20buy%20a%20gift%20voucher." target="_blank" rel="noopener">Order a gift voucher</a>
+  </div>
+  <div class="voucher"><b>OASIS</b><span>A special gift for you</span><p>Redeemable for any treatment or package at Oasis Massage &amp; Spa, Labone.</p></div>
+</div></section>
+
+<section class="rev"><div class="wrap">
+  <div class="lbl" style="color:#9a7b5a">Guests say</div>
+  <h2>4.8 on Google</h2>
+  <div class="grid">
+    <div class="q big">"I have FOUND my spa experience! Oasis Massage &amp; Spa is truly a luxurious experience without being heinous in pricing."<small>Google review · 3 months ago</small></div>
+    <div class="q">"As someone who loves visiting spas and getting massages regularly, I can honestly say this place exceeded my expectations!"<small>Google review · last week</small></div>
+    <div class="q">"The spa is beautifully decorated, very clean, and the prices are reasonable."<small>Google review · last week</small></div>
+  </div>
+</div></section>
+
+<section class="bookit" id="book"><div class="wrap grid">
+  <div>
+    <div class="lbl">Book your visit</div>
+    <h2>Reserve your time</h2>
+    <p>Send your booking on WhatsApp and we'll confirm your time. Couples experiences and private events need a 50% non-refundable deposit to secure the booking.</p>
+    <div class="info">
+      <a href="https://wa.me/233538133148" target="_blank" rel="noopener">WhatsApp 053 813 3148</a>
+      <a href="tel:+233538133148">Call 053 813 3148</a>
+      <span>Above Melcom Mini, Labone · first floor</span>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=5.5686788,-0.1742117" target="_blank" rel="noopener">Get directions</a>
+      <a href="https://www.instagram.com/oasis.spa.gh/" target="_blank" rel="noopener">Instagram @oasis.spa.gh</a>
+    </div>
+  </div>
+  <form class="card" id="f">
+    <label>Treatment<input id="t" placeholder="Choose from the menu above, or type it"></label>
+    <div class="two"><label>Date<input type="date" id="d"></label><label>Preferred time<input type="time" id="h"></label></div>
+    <div class="two"><label>Number of people<select id="n"><option>1</option><option>2</option><option>3–5</option><option>6–10</option></select></label><label>Your name<input id="nm" placeholder="Your name"></label></div>
+    <label>Anything we should know?<textarea id="x" rows="2" placeholder="Pressure preference, occasion, allergies…"></textarea></label>
+    <button class="btn dark" type="submit">Send booking on WhatsApp</button>
+    <p class="note">We'll reply to confirm availability. Please arrive on time, as treatments run to schedule.</p>
+  </form>
+</div></section>
+<div class="foot">© Oasis Massage &amp; Spa · Labone, Accra · 053 813 3148</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const M = [
+    { k: 'Massages', h: 'Massage Therapies', i: 'Signature oils, gentle music and therapists who take their time.', items: [
+      ['Swedish Massage', 'Light to medium pressure. Releases everyday tension.', '60 / 90 min', '700 / 1,000'],
+      ['Deep Tissue Massage', 'Firm pressure for muscle tightness and knots.', '60 / 90 min', '700 / 1,000'],
+      ['Hot Stone Massage', 'Heated basalt stones melt away stress and fatigue.', '90 min', '900'],
+      ['Aromatherapy Massage', 'Soft pressure with essential oils chosen for your mood.', '60 / 90 min', '750 / 1,050'] ] },
+    { k: 'Facials', h: 'Facial Treatments', i: 'We use Dermalogica in all our facial treatments.', items: [
+      ['Glow & Go Express Facial', 'Cleanse, gentle scrub and a vitamin C mask.', '30 min', '400'],
+      ['Hydra Boost Facial', 'Deep hydration with hyaluronic acid.', '60 min', '650'],
+      ['Luminous Glow Facial', 'Brightening with vitamin C.', '60 min', '650'],
+      ['Calm & Restore Facial', 'Soothing, with oat and botanical complex.', '60 min', '650'],
+      ['Pure Detox Facial', 'Purifying, with salicylic acid and niacinamide.', '60 min', '700'],
+      ['Golden Hour Facial', 'Lifting, with 24K gold and collagen.', '60 min', '800'],
+      ['Silk Skin Facial', 'Dermaplaning for smooth, luminous skin.', '60 min', '800'] ], f: 'Add-on hard-wax for upper lip, chin or full face, from GH₵60.' },
+    { k: 'Sculpting', h: 'Body & Face Sculpting', i: 'Lymphatic and sculpting techniques to reduce puffiness and define contours, without invasive procedures.', items: [
+      ['Lymphatic Flow Therapy', 'Full-body lymphatic drainage.', '60 min', '850'],
+      ['Body Contour Lymphatic Therapy', 'Full body plus a target area: abdomen, waist, thighs or arms.', '90 min', '1,200'],
+      ['Facial Contouring Therapy', 'Face and jawline.', '30 min', '500'],
+      ['Advanced Contouring & Lifting', 'Face, jawline, neck and décolletage.', '60 min', '850'] ] },
+    { k: 'Packages', h: 'Signature Packages', i: 'Every package can be customised with your choice of massage and/or body exfoliation.', items: [
+      ['Relax & Glow', 'Massage 60 min + express facial.', '90 min', '1,100'],
+      ['Treat Yourself', 'Massage 60 min + hot tub.', '90 min', '1,100'],
+      ['The Glow Up', 'Body exfoliation + express facial.', '90 min', '1,100'],
+      ['The Bliss Ritual', 'Massage 60 min + body exfoliation.', '2 hours', '1,350'],
+      ['Spa Day Escape', 'Body exfoliation + massage 60 min + express facial.', '2.5 hours', '1,750'] ] },
+    { k: 'For two', h: 'Experiences for Two', i: 'Your own private spa suite. Perfect for couples, best friends, or quality time with mum.', items: [
+      ['Love & Bubbles', '60-minute massages, private hot tub with candlelight, chilled wine or sparkling wine, lounge and steam room.', '2 hours', '2,500'],
+      ['The Ultimate Spa Journey', 'Exfoliations, 60-minute massages, express facials, private hot tub, wine and an optional handwritten love note.', '3.5 hours', '3,500'] ], f: 'Guests are welcome to bring cake and decor. A non-refundable 50% deposit secures your booking.' },
+    { k: 'Private events', h: 'Private Spa Events', i: 'The whole spa for your birthday, bachelorette or baby shower. Weekday price (before 6pm) / evenings & weekends.', items: [
+      ['Oasis Touch', 'Up to 5 guests. One 60-minute massage or facial each, lounge and steam room, 1 bottle of sparkling wine.', '2 hours', '4,000 / 6,000'],
+      ['Oasis Retreat', 'Up to 10 guests. One 60-minute massage or facial each, lounge and steam room, 2 bottles.', '3 hours', '8,000 / 10,000'],
+      ['Oasis Luxe', 'Up to 10 guests. Massage plus a 30-minute facial or exfoliation each, hot tub, 3 bottles.', '4 hours', '12,000 / 14,000'] ], f: 'A non-refundable 50% deposit secures your booking.' },
+    { k: 'Series', h: 'Treatment Series', i: 'For those who want relaxation as part of their routine.', items: [
+      ['5 Treatments', 'Five 60-minute treatments of your choice + 1 complimentary. Valid 3 months.', 'Series', '3,500'],
+      ['10 Treatments', 'Ten 60-minute treatments + 2 complimentary. Valid 6 months, can be shared with one person.', 'Series', '7,000'] ], f: 'Includes massages, facials or body exfoliation (not sculpting or lymphatic therapies). Paid in full; 24 hours\' notice for changes.' } ];
+  let cur = 0; const picked = new Set();
+  const esc = s => s.replace(/&/g, '&amp;');
+  $('chap').innerHTML = M.map((m, i) => `<button data-i="${i}">${m.k}</button>`).join('');
+  function show(i) {
+    cur = i; const m = M[i];
+    $('chap').querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+    $('page').innerHTML = `<h3>${esc(m.h)}</h3><p class="intro">${esc(m.i)}</p>` + m.items.map(([n, d, t, p]) =>
+      `<div class="item"><b>${esc(n)}</b><span class="d">${t}</span><span class="p"><small>GH₵ </small>${p}</span><p class="note">${esc(d)}</p><button class="add ${picked.has(n) ? 'on' : ''}" data-n="${esc(n)}">${picked.has(n) ? 'Added ✓' : 'Add to booking'}</button></div>`).join('') +
+      (m.f ? `<p class="fine">${esc(m.f)}</p>` : '');
+  }
+  $('chap').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  $('page').addEventListener('click', e => { const b = e.target.closest('.add'); if (!b) return;
+    const n = b.dataset.n.replace(/&amp;/g, '&'); picked.has(n) ? picked.delete(n) : picked.add(n); show(cur);
+    $('t').value = [...picked].join(', '); $('pickedTxt').textContent = picked.size ? `${picked.size} selected: ${[...picked].join(', ')}` : '';
+    $('picked').classList.toggle('show', picked.size > 0); });
+  show(0);
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = $('d').value ? new Date($('d').value + 'T00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : 'flexible';
+    const t = `Hello Oasis! I'd like to book.\nTreatment: ${$('t').value || '—'}\nDate: ${d}\nTime: ${$('h').value || 'flexible'}\nPeople: ${$('n').value}\nName: ${$('nm').value || '—'}${$('x').value ? '\nNote: ' + $('x').value : ''}`;
+    window.open('https://wa.me/233538133148?text=' + encodeURIComponent(t), '_blank');
+  });
+})();
+</script>
+
+<!-- jb-credit -->
+<div class="jb-credit" style="all:revert;display:block;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfcfcf;font:500 13px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:center;position:relative;z-index:1">Website designed by <b style="color:#fff;white-space:nowrap">Joseph Bortey</b> · <a href="tel:+233265768743" style="color:#fff;text-decoration:underline;white-space:nowrap">026 576 8743</a></div>
+<style>@media (max-width:760px){.jb-credit{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}</style>
+<img src="https://hits.sh/josephbortey2003-droid.github.io/oasis-demo.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer" loading="eager">
+</body>
+</html>
